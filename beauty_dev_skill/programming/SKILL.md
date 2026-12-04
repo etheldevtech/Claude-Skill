@@ -25,4 +25,7 @@ Sanitize input that reaches a query, shell, or HTML. New endpoints and mutations
 ### 6. Bound the Cost
 No N+1 queries. No unbounded loops or in-memory collections. Add the index the query needs. Retries have a cap and backoff. It still works at 20× traffic. Ignore micro-optimizations.
 
+### 7. Use the SDK, Not Raw API Calls
+When a service has an official SDK or a maintained client package (Microsoft Graph, Azure, AWS, Google, Stripe, and so on), call the service through it. Do not hand-write HTTP requests (`fetch`, `axios`, `requests`, `curl`) to its REST endpoints. The SDK already handles auth, token refresh, retries, throttling, paging, and types. Use the SDK the project already has installed. If none is installed, add the official one and say so in the reply. Call the raw API only when the SDK does not cover that endpoint, and leave a one-line comment saying why. Do not rewrite existing raw calls the task does not touch.
+
 Skip any rule that does not apply.
